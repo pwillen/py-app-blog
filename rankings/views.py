@@ -1,6 +1,7 @@
 """
 
 """
+from django.db.models import Max, F
 from django.shortcuts import render, get_object_or_404
 
 from toplists.models import Movie
@@ -10,7 +11,11 @@ def index(request):
         Movie.objects
         .filter(watches__isnull=False)
         .distinct()
-        .order_by("title", "release_year")
+        .annotate(last_watched=Max("watches__watched_date"))
+        .order_by(
+            F("last_watched").desc(nulls_last=True),
+            "title",
+        )
     )
 
     return render(

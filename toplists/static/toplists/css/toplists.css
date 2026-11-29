@@ -43,7 +43,7 @@
 }
 
 .toplist-card:hover {
-    border-color: var(--purple-brand);
+    border-color: var(--accent);
     transform: translateY(-0.35rem);
 }
 
