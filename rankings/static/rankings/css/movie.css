@@ -1,0 +1,143 @@
+.movie-detail-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 0 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.movie-detail-intro p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.movie-detail-scores {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.evaluation-score p {
+    margin: 0;
+    color: var(--yellow-brand);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.evaluation-score:not(:last-child) {
+    padding: 0 1.5rem 0 0;
+    border-right: 1px solid var(--border);
+}
+
+.movie-detail-intro h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    color: var(--purple-brand);
+}
+
+.movie-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.movie-detail-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--yellow-brand);
+    border-radius: 0.5rem;
+}
+
+.movie-detail-content {
+    min-width: 0;
+    display: flex;
+}
+
+.movie-evaluation {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.movie-category-ratings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--purple-brand) var(--panel);
+
+    overscroll-behavior: contain;
+}
+
+.movie-category-rating {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+}
+
+.category-rating-info {
+    min-width: 0;
+}
+
+.category-rating-info h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.category-rating-info p {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.category-rating-info span {
+    color: var(--purple-brand);
+    font-size: 0.75rem;
+}
+
+.category-rating-score {
+    flex-shrink: 0;
+    color: var(--yellow-brand);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.category-rating-score span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+.movie-watch-history {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+
+.movie-watch-history h2 {
+    margin: 0 0 0.5rem;
+}
+
+.movie-watch-history p {
+    color: var(--muted);
+    font-size: 1rem;
+}

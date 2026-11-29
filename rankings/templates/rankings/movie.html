@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Purple Static | {{ movie.title }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'rankings/css/movie.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="rankings-page">
+        <div class="movie-detail-intro">
+            <div class="movie-detail-title">
+                <h1>{{ movie.title }}</h1>
+                <p>{{ movie.release_year }}</p>
+            </div>
+
+            {% if evaluation %}
+                <div class="movie-detail-scores">
+                    <div class="evaluation-score">
+                        <h3>Personal Score</h3>
+                        <p>{{ evaluation.personal_score|default:"Pending" }}</p>
+                    </div>
+
+                    <div class="evaluation-score">
+                        <h3>Counterbalance Score</h3>
+                        <p>{{ evaluation.counterbalance_score|default:"Pending" }}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="movie-detail-layout">
+            <div class="movie-detail-poster">
+                {% if movie.poster_path %}
+                    <img
+                        src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}"
+                        alt="{{ movie.title }} poster"
+                    >
+                {% endif %}
+            </div>
+
+            <div class="movie-detail-content">
+                <section class="movie-evaluation">
+                    {% if evaluation %}
+                        <div class="movie-category-ratings">
+                            {% for rating in category_ratings %}
+                                <div class="movie-category-rating">
+                                    <div class="category-rating-info">
+                                        <h3>{{ rating.category.name }}</h3>
+                                        <p>{{ rating.category.description }}</p>
+                                        <span>
+                                            Importance: {{ rating.category.importance }}/10
+                                        </span>
+                                    </div>
+
+                                    <div class="category-rating-score">
+                                        {{ rating.score|default:"—" }}<span>/10</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>Working on the backlog!</p>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+
+        <section class="movie-watch-history">
+            <h2>Viewing History</h2>
+
+            {% for watch in watches %}
+                <div class="movie-watch-entry">
+                    <p>
+                        {% if watch.watched_date %}
+                            {{ watch.watched_date|date:"F j, Y" }}
+                        {% else %}
+                            Date unknown
+                        {% endif %}
+
+                        {% if watch.is_rewatch %}
+                            <span>Rewatch</span>
+                        {% endif %}
+                    </p>
+
+                    {% if watch.notes %}
+                        <p>{{ watch.notes }}</p>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p>No viewing history available.</p>
+            {% endfor %}
+        </section>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'rankings/js/movie.js' %}" defer></script>
+{% endblock %}

@@ -1,5 +1,5 @@
 """
-
+Views for the Rankings app.
 """
 from django.db.models import Max, F
 from django.shortcuts import render, get_object_or_404
@@ -28,7 +28,19 @@ def index(request):
 def movie(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
 
-    watches = movie.watches.all()
+    watches = movie.watches.order_by(
+        F("watched_date").desc(nulls_last=True)
+    )
+
+    evaluation = getattr(movie, "evaluation", None)
+
+    category_ratings = (
+        evaluation.category_ratings
+        .select_related("category")
+        .order_by("category__sort_order")
+        if evaluation
+        else []
+    )
 
     return render(
         request,
@@ -36,5 +48,7 @@ def movie(request, pk):
         {
             "movie": movie,
             "watches": watches,
+            "evaluation": evaluation,
+            "category_ratings": category_ratings,
         },
     )

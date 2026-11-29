@@ -75,3 +75,15 @@
     color: var(--muted);
     line-height: 1.6;
 }
+
+.movie-card span {
+    margin-top: auto;
+    padding: 0.5rem 0.75rem 0.75rem;
+    color: var(--yellow-brand);
+    text-align: right;
+    font-size: 0.85rem;
+}
+
+.movie-card:hover {
+    color: var(--yellow-brand-hover);
+}
