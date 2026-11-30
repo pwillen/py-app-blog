@@ -31,7 +31,7 @@ class Movie(models.Model):
         return reverse(
             "rankings:movie",
             kwargs={
-                "title": self.title,
+                "pk": self.pk,
             },
         )
 

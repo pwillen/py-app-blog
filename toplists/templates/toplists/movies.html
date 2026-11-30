@@ -46,7 +46,7 @@
                                 <p>{{ entry.notes }}</p>
                             {% endif %}
 
-                            <a href="{% url 'rankings:movie' entry.movie.pk %}">
+                            <a href="{{ entry.movie.personal_ranking_url }}">
                                 View personal ranking
                             </a>
                         </div>
