@@ -31,3 +31,7 @@ ruff-check:
 ruff-fix:
     uv run ruff check . --fix
     uv run ruff format .
+
+# Testing
+test app_name="":
+    uv run python manage.py test {{app_name}}
