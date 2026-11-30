@@ -201,9 +201,7 @@ class MovieTopListEntryModelTests(TestCase):
 
         self.movie.delete()
 
-        self.assertFalse(
-            MovieTopListEntry.objects.filter(pk=entry.pk).exists()
-        )
+        self.assertFalse(MovieTopListEntry.objects.filter(pk=entry.pk).exists())
 
     def test_deleting_grouping_deletes_entry(self):
         entry = MovieTopListEntry.objects.create(
@@ -213,9 +211,7 @@ class MovieTopListEntryModelTests(TestCase):
 
         self.grouping.delete()
 
-        self.assertFalse(
-            MovieTopListEntry.objects.filter(pk=entry.pk).exists()
-        )
+        self.assertFalse(MovieTopListEntry.objects.filter(pk=entry.pk).exists())
 
 
 class AlbumModelTests(TestCase):
@@ -316,6 +312,4 @@ class AlbumTopListEntryModelTests(TestCase):
 
         self.album.delete()
 
-        self.assertFalse(
-            AlbumTopListEntry.objects.filter(pk=entry.pk).exists()
-        )
+        self.assertFalse(AlbumTopListEntry.objects.filter(pk=entry.pk).exists())

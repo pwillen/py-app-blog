@@ -1,15 +1,16 @@
 """
 Views for the Rankings app.
 """
-from django.db.models import Max, F
-from django.shortcuts import render, get_object_or_404
+
+from django.db.models import F, Max
+from django.shortcuts import get_object_or_404, render
 
 from toplists.models import Movie
 
+
 def index(request):
     movies = (
-        Movie.objects
-        .filter(watches__isnull=False)
+        Movie.objects.filter(watches__isnull=False)
         .distinct()
         .annotate(last_watched=Max("watches__watched_date"))
         .order_by(
@@ -28,16 +29,14 @@ def index(request):
 def movie(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
 
-    watches = movie.watches.order_by(
-        F("watched_date").desc(nulls_last=True)
-    )
+    watches = movie.watches.order_by(F("watched_date").desc(nulls_last=True))
 
     evaluation = getattr(movie, "evaluation", None)
 
     category_ratings = (
-        evaluation.category_ratings
-        .select_related("category")
-        .order_by("category__sort_order")
+        evaluation.category_ratings.select_related("category").order_by(
+            "category__sort_order"
+        )
         if evaluation
         else []
     )

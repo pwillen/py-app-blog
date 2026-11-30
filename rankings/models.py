@@ -134,8 +134,8 @@ class MovieCategoryRating(models.Model):
             MinValueValidator(1),
             MaxValueValidator(10),
         ],
-        null = True,
-        blank = True,
+        null=True,
+        blank=True,
     )
 
     class Meta:
