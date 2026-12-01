@@ -1,4 +1,3 @@
-
 .toplist-page {
     max-width: 1200px;
 }
@@ -146,4 +145,40 @@
 .progress-divider,
 .total-rank {
     color: var(--muted);
+}
+
+@media (max-width: 700px) {
+    .album-slide {
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        gap: 1rem;
+        min-height: auto;
+        padding: 2rem 0;
+        margin-top: -2rem;
+    }
+
+    .album-rank {
+        grid-row: span 2;
+    }
+
+    .album-cover {
+        max-width: 280px;
+    }
+
+    .album-details h2 {
+        font-size: clamp(1.75rem, 7vw, 2.5rem);
+    }
+
+    .album-slide.is-active .album-details h2 {
+        transform: translateX(0.25rem);
+    }
+
+    .album-artist {
+        font-size: 1.15rem;
+    }
+
+    .album-progress {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.6rem 0.8rem;
+    }
 }
