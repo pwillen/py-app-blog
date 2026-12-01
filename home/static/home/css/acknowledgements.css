@@ -10,8 +10,9 @@
 
 .acknowledgements-intro h1 {
     margin: 0 0 1rem;
-    font-size: clamp(2.75rem, 5vw, 4rem);
+    font-size: clamp(2rem, 5vw, 4rem);
     color: var(--purple-brand);
+    overflow-wrap: break-word;
 }
 
 .acknowledgements-intro p {
