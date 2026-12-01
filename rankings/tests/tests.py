@@ -1,3 +1,6 @@
+"""
+Tests for the Rankings app models.
+"""
 from django.test import TestCase
 
 from rankings.models import (
