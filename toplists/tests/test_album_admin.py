@@ -1,4 +1,3 @@
-
 """Tests for the Toplists album admin."""
 
 from unittest.mock import patch
@@ -14,7 +13,6 @@ from toplists.services.musicbrainz import (
     MusicBrainzReleaseGroup,
     MusicBrainzSearchResponse,
 )
-
 
 MUSICBRAINZ_ID = "12345678-1234-5678-1234-567812345678"
 
@@ -57,12 +55,8 @@ class AlbumAdminTests(TestCase):
         )
         self.client.force_login(self.superuser)
 
-        self.search_url = reverse(
-            "admin:toplists_album_musicbrainz_search"
-        )
-        self.import_url = reverse(
-            "admin:toplists_album_musicbrainz_import"
-        )
+        self.search_url = reverse("admin:toplists_album_musicbrainz_search")
+        self.import_url = reverse("admin:toplists_album_musicbrainz_import")
         self.preview_url = reverse(
             "admin:toplists_album_musicbrainz_preview",
             args=[MUSICBRAINZ_ID],
@@ -70,17 +64,13 @@ class AlbumAdminTests(TestCase):
 
     @patch("toplists.admin.MusicBrainzClient")
     def test_musicbrainz_search_returns_results(self, mock_client):
-        mock_musicbrainz = (
-            mock_client.return_value.__enter__.return_value
-        )
+        mock_musicbrainz = mock_client.return_value.__enter__.return_value
         mock_musicbrainz.search_release_groups.return_value = (
             MusicBrainzSearchResponse.model_validate(
                 {
                     "count": 1,
                     "offset": 0,
-                    "release-groups": [
-                        musicbrainz_release_group_data_factory()
-                    ],
+                    "release-groups": [musicbrainz_release_group_data_factory()],
                 }
             )
         )
@@ -92,17 +82,13 @@ class AlbumAdminTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Test Album")
-        mock_musicbrainz.search_release_groups.assert_called_once_with(
-            "Test Album"
-        )
+        mock_musicbrainz.search_release_groups.assert_called_once_with("Test Album")
 
     @patch("toplists.admin.MusicBrainzClient")
     def test_musicbrainz_search_handles_api_error(self, mock_client):
-        mock_musicbrainz = (
-            mock_client.return_value.__enter__.return_value
-        )
-        mock_musicbrainz.search_release_groups.side_effect = (
-            httpx.HTTPError("Connection failed")
+        mock_musicbrainz = mock_client.return_value.__enter__.return_value
+        mock_musicbrainz.search_release_groups.side_effect = httpx.HTTPError(
+            "Connection failed"
         )
 
         response = self.client.get(
@@ -115,9 +101,7 @@ class AlbumAdminTests(TestCase):
 
     @patch("toplists.admin.MusicBrainzClient")
     def test_musicbrainz_preview_displays_album(self, mock_client):
-        mock_musicbrainz = (
-            mock_client.return_value.__enter__.return_value
-        )
+        mock_musicbrainz = mock_client.return_value.__enter__.return_value
         mock_musicbrainz.get_release_group.return_value = (
             make_musicbrainz_release_group()
         )
@@ -131,17 +115,11 @@ class AlbumAdminTests(TestCase):
         self.assertContains(response, "Test Album")
         self.assertContains(response, "Test Artist")
 
-        mock_musicbrainz.get_release_group.assert_called_once_with(
-            MUSICBRAINZ_ID
-        )
-        mock_musicbrainz.get_cover_art_url.assert_called_once_with(
-            MUSICBRAINZ_ID
-        )
+        mock_musicbrainz.get_release_group.assert_called_once_with(MUSICBRAINZ_ID)
+        mock_musicbrainz.get_cover_art_url.assert_called_once_with(MUSICBRAINZ_ID)
 
         session = self.client.session
-        preview_data = session[
-            f"musicbrainz_preview_{MUSICBRAINZ_ID}"
-        ]
+        preview_data = session[f"musicbrainz_preview_{MUSICBRAINZ_ID}"]
 
         self.assertEqual(preview_data["title"], "Test Album")
         self.assertEqual(preview_data["artist"], "Test Artist")
@@ -153,11 +131,9 @@ class AlbumAdminTests(TestCase):
 
     @patch("toplists.admin.MusicBrainzClient")
     def test_musicbrainz_preview_handles_api_error(self, mock_client):
-        mock_musicbrainz = (
-            mock_client.return_value.__enter__.return_value
-        )
-        mock_musicbrainz.get_release_group.side_effect = (
-            httpx.HTTPError("Connection failed")
+        mock_musicbrainz = mock_client.return_value.__enter__.return_value
+        mock_musicbrainz.get_release_group.side_effect = httpx.HTTPError(
+            "Connection failed"
         )
 
         response = self.client.get(self.preview_url)
@@ -205,9 +181,7 @@ class AlbumAdminTests(TestCase):
 
     @patch("toplists.admin.MusicBrainzClient")
     def test_import_fetches_album_without_cached_preview(self, mock_client):
-        mock_musicbrainz = (
-            mock_client.return_value.__enter__.return_value
-        )
+        mock_musicbrainz = mock_client.return_value.__enter__.return_value
         mock_musicbrainz.get_release_group.return_value = (
             make_musicbrainz_release_group()
         )
@@ -231,12 +205,8 @@ class AlbumAdminTests(TestCase):
             reverse("admin:toplists_album_change", args=[album.pk]),
         )
 
-        mock_musicbrainz.get_release_group.assert_called_once_with(
-            MUSICBRAINZ_ID
-        )
-        mock_musicbrainz.get_cover_art_url.assert_called_once_with(
-            MUSICBRAINZ_ID
-        )
+        mock_musicbrainz.get_release_group.assert_called_once_with(MUSICBRAINZ_ID)
+        mock_musicbrainz.get_cover_art_url.assert_called_once_with(MUSICBRAINZ_ID)
 
     @patch("toplists.admin.MusicBrainzClient")
     def test_import_updates_existing_album(self, mock_client):
@@ -247,9 +217,7 @@ class AlbumAdminTests(TestCase):
             musicbrainz_id=MUSICBRAINZ_ID,
         )
 
-        mock_musicbrainz = (
-            mock_client.return_value.__enter__.return_value
-        )
+        mock_musicbrainz = mock_client.return_value.__enter__.return_value
         mock_musicbrainz.get_release_group.return_value = (
             make_musicbrainz_release_group(title="Updated Album")
         )
@@ -318,11 +286,9 @@ class AlbumAdminTests(TestCase):
         self,
         mock_client,
     ):
-        mock_musicbrainz = (
-            mock_client.return_value.__enter__.return_value
-        )
-        mock_musicbrainz.get_release_group.side_effect = (
-            httpx.HTTPError("Connection failed")
+        mock_musicbrainz = mock_client.return_value.__enter__.return_value
+        mock_musicbrainz.get_release_group.side_effect = httpx.HTTPError(
+            "Connection failed"
         )
 
         response = self.client.post(

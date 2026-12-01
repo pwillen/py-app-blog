@@ -1,7 +1,8 @@
 """
 Tests for Toplists Movie admin
 """
-from unittest.mock import MagicMock, patch
+
+from unittest.mock import patch
 from urllib.parse import urlencode
 
 import httpx
@@ -11,6 +12,7 @@ from django.urls import reverse
 
 from toplists.models import Movie
 from toplists.services.tmdb import TMDBMovie, TMDBSearchResponse
+
 
 def tmdb_data_factory(**overrides):
     """Return raw TMDB movie data for tests"""
@@ -23,9 +25,11 @@ def tmdb_data_factory(**overrides):
     data.update(overrides)
     return data
 
+
 def make_tmdb_movie(**overrides):
     """Return a validated TMDBMovie."""
     return TMDBMovie.model_validate(tmdb_data_factory(**overrides))
+
 
 class MovieAdminTests(TestCase):
     def setUp(self):
@@ -42,8 +46,6 @@ class MovieAdminTests(TestCase):
 
     @patch("toplists.admin.TMDBClient")
     def test_tmdb_search_returns_results(self, mock_client):
-        movie_data = make_tmdb_movie()
-
         mock_tmdb = mock_client.return_value.__enter__.return_value
         mock_tmdb.search_movies.return_value = TMDBSearchResponse.model_validate(
             {
@@ -66,9 +68,7 @@ class MovieAdminTests(TestCase):
     @patch("toplists.admin.TMDBClient")
     def test_tmdb_search_handles_api_error(self, mock_client):
         mock_tmdb = mock_client.return_value.__enter__.return_value
-        mock_tmdb.search_movies.side_effect = httpx.HTTPError(
-            "Connection failed"
-        )
+        mock_tmdb.search_movies.side_effect = httpx.HTTPError("Connection failed")
 
         response = self.client.get(
             self.search_url,
@@ -131,8 +131,8 @@ class MovieAdminTests(TestCase):
 
     @patch("toplists.admin.TMDBClient")
     def test_import_redirects_to_manual_creation_without_release_year(
-            self,
-            mock_client,
+        self,
+        mock_client,
     ):
         mock_tmdb = mock_client.return_value.__enter__.return_value
         mock_tmdb.get_movie.return_value = make_tmdb_movie(
@@ -144,11 +144,13 @@ class MovieAdminTests(TestCase):
             {"tmdb_id": 123},
         )
 
-        query_params = urlencode({
-            "title": "Test Movie",
-            "tmdb_id": 123,
-            "poster_path": "/test.jpg",
-        })
+        query_params = urlencode(
+            {
+                "title": "Test Movie",
+                "tmdb_id": 123,
+                "poster_path": "/test.jpg",
+            }
+        )
 
         self.assertEqual(response.status_code, 302)
         self.assertRedirects(
@@ -169,9 +171,7 @@ class MovieAdminTests(TestCase):
     @patch("toplists.admin.TMDBClient")
     def test_import_handles_api_error(self, mock_client):
         mock_tmdb = mock_client.return_value.__enter__.return_value
-        mock_tmdb.get_movie.side_effect = httpx.HTTPError(
-            "Connection failed"
-        )
+        mock_tmdb.get_movie.side_effect = httpx.HTTPError("Connection failed")
 
         response = self.client.post(
             self.import_url,

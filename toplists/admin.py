@@ -1,6 +1,7 @@
 """
 Django admin for Movie and Album toplists
 """
+
 from urllib.parse import urlencode
 from uuid import UUID
 
@@ -425,7 +426,7 @@ class AlbumAdmin(admin.ModelAdmin):
                 f"{album_defaults['title']} needs a release year before importing.",
             )
 
-            album_defaults.pop("release_year", None)  # Remove release_year to avoid issues
+            album_defaults.pop("release_year", None)
 
             return redirect(
                 f"{reverse('admin:toplists_album_add')}?{urlencode(album_defaults)}"
