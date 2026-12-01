@@ -55,7 +55,7 @@ class MovieEvaluationTests(TestCase):
         Returns: None
 
         """
-        self.add_ratings([8] * 11)
+        self.add_ratings([5] * 11)
 
         self.assertIsNone(self.evaluation.personal_score)
 
@@ -67,7 +67,7 @@ class MovieEvaluationTests(TestCase):
         Returns: None
 
         """
-        self.add_ratings([8] * 11 + [None])
+        self.add_ratings([5] * 11 + [None])
 
         self.assertIsNone(self.evaluation.personal_score)
 
@@ -81,34 +81,34 @@ class MovieEvaluationTests(TestCase):
         """
         self.add_ratings(
             [
-                10,
-                9,
-                10,
-                9,
-                8,
-                9,
-                9,
-                8,
-                7,
-                6,
-                7,
+                5,
+                4,
+                5,
+                4,
+                3,
+                4,
+                4,
+                3,
+                4,
+                3,
+                4,
                 5,
             ]
         )
 
-        self.assertEqual(self.evaluation.personal_score, 8.1)
+        self.assertEqual(self.evaluation.personal_score, 4.0)
 
-    def test_perfect_evaluation_returns_ten(self) -> None:
+    def test_perfect_evaluation_returns_five(self) -> None:
         """
-        Test case with all categories rated as 10.
-        The personal_score should return 10.0.
+        Test case with all categories rated as 5.
+        The personal_score should return 5.0.
 
         Returns: None
 
         """
-        self.add_ratings([10] * 12)
+        self.add_ratings([5] * 12)
 
-        self.assertEqual(self.evaluation.personal_score, 10.0)
+        self.assertEqual(self.evaluation.personal_score, 5.0)
 
     def test_incomplete_evaluation_returns_no_counterbalance(self) -> None:
         """
@@ -118,7 +118,7 @@ class MovieEvaluationTests(TestCase):
         Returns: None
 
         """
-        self.add_ratings([8] * 11)
+        self.add_ratings([5] * 11)
 
         self.assertIsNone(self.evaluation.counterbalance_score)
 
@@ -130,7 +130,7 @@ class MovieEvaluationTests(TestCase):
         Returns: None
 
         """
-        self.add_ratings([8] * 11 + [None])
+        self.add_ratings([5] * 11 + [None])
 
         self.assertIsNone(self.evaluation.counterbalance_score)
 
@@ -144,17 +144,17 @@ class MovieEvaluationTests(TestCase):
         """
         self.add_ratings(
             [
-                10,
-                10,
-                10,
-                10,
-                10,
-                10,
-                10,
-                10,
-                10,
-                10,
-                10,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
                 1,
             ]
         )
