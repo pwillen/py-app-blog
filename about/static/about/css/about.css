@@ -94,3 +94,14 @@
 .about-section em {
     color: var(--purple-brand);
 }
+
+@media (max-width: 800px) {
+    .about-intro {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .about-avatar-frame {
+        width: 240px;
+    }
+}
