@@ -31,9 +31,7 @@ class MusicBrainzReleaseGroupTests(SimpleTestCase):
         }
 
     def test_release_year_is_extracted(self):
-        release_group = MusicBrainzReleaseGroup.model_validate(
-            self.release_group_data
-        )
+        release_group = MusicBrainzReleaseGroup.model_validate(self.release_group_data)
 
         self.assertEqual(release_group.release_year, 1991)
 
@@ -59,9 +57,7 @@ class MusicBrainzReleaseGroupTests(SimpleTestCase):
         self.assertIsNone(release_group.release_year)
 
     def test_artist_name_returns_artist_credit(self):
-        release_group = MusicBrainzReleaseGroup.model_validate(
-            self.release_group_data
-        )
+        release_group = MusicBrainzReleaseGroup.model_validate(self.release_group_data)
 
         self.assertEqual(
             release_group.artist_name,
@@ -288,9 +284,7 @@ class MusicBrainzClientTests(SimpleTestCase):
 
 class CoverArtArchiveTests(SimpleTestCase):
     RELEASE_GROUP_ID = "12345678-1234-1234-1234-123456789012"
-    COVER_ART_URL = (
-        f"https://coverartarchive.org/release-group/{RELEASE_GROUP_ID}"
-    )
+    COVER_ART_URL = f"https://coverartarchive.org/release-group/{RELEASE_GROUP_ID}"
 
     # No create_client method here because the cover art archive only uses httpx.get,
     # so we can just patch that directly.

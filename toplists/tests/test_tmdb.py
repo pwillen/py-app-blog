@@ -77,11 +77,11 @@ class TMDBClientTests(SimpleTestCase):
         real_client = httpx.Client
 
         with patch(
-                "toplists.services.tmdb.httpx.Client",
-                side_effect=lambda **kwargs: real_client(
-                    **kwargs,
-                    transport=transport,
-                ),
+            "toplists.services.tmdb.httpx.Client",
+            side_effect=lambda **kwargs: real_client(
+                **kwargs,
+                transport=transport,
+            ),
         ):
             client = TMDBClient()
 
