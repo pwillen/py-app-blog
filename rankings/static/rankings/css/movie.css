@@ -141,3 +141,13 @@
     color: var(--muted);
     font-size: 1rem;
 }
+
+@media (max-width: 800px) {
+    .movie-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .movie-detail-poster img {
+        max-width: 360px;
+    }
+}
