@@ -1,30 +1,16 @@
 <div class="container navbar-container">
     <a class="navbar-brand" href="{% url 'home:index' %}">
-        <svg
-            class="brand-icon"
-            viewBox="0 0 40 40"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-        >
-            <rect x="2" y="2" width="36" height="36" rx="9"
-                  fill="none" stroke="currentColor" stroke-width="2"/>
-
-            <path d="M9 20h4l3-8 5 16 4-12 3 4h3"
-                  fill="none" stroke=var(--yellow-brand)
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"/>
-        </svg>
+        {% include "includes/icons/purplestatic.html" %}
         <span class="brand-purple">Purple</span>
         <span class="brand-static">Static</span>
     </a>
 
     <nav class="navbar-links" aria-label="Primary">
-        <a class="navbar-link {% if request.resolver_match.app_name == 'home' %}active{% endif %}" href="{% url 'home:index' %}">Home</a>
         <div class="navbar-dropdown">
             <div class="navbar-dropdown-trigger">
                 <a class="navbar-link {% if request.resolver_match.app_name == 'toplists' %}active{% endif %}" href="{% url 'toplists:index' %}">
-                    Top 20
+                    {% include "includes/icons/top20.html" %}
+                    <span>Top 20</span>
                 </a>
 
                 <button class="dropdown-toggle"
@@ -40,8 +26,17 @@
                 <a href="{% url 'toplists:albums' %}">Albums</a>
             </div>
         </div>
-        <a class="navbar-link {% if request.resolver_match.app_name == 'rankings' %}active{% endif %}" href="{% url 'rankings:index' %}">Rankings</a>
-        <a class="navbar-link {% if request.resolver_match.app_name == 'about' %}active{% endif %}" href="{% url 'about:index' %}">About</a>
-        <a class="navbar-link {% if request.resolver_match.app_name == 'contact' %}active{% endif %}" href="{% url 'contact:index' %}">Contact</a>
+        <a class="navbar-link {% if request.resolver_match.app_name == 'rankings' %}active{% endif %}" href="{% url 'rankings:index' %}">
+            {% include "includes/icons/popcorn.html" %}
+            <span>Rankings</span>
+        </a>
+        <a class="navbar-link {% if request.resolver_match.app_name == 'about' %}active{% endif %}" href="{% url 'about:index' %}">
+            {% include "includes/icons/about.html" %}
+            <span>About</span>
+        </a>
+        <a class="navbar-link {% if request.resolver_match.app_name == 'contact' %}active{% endif %}" href="{% url 'contact:index' %}">
+            {% include "includes/icons/contact.html" %}
+            <span>Contact</span>
+        </a>
     </nav>
 </div>

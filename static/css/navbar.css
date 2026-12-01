@@ -120,22 +120,56 @@ header{
     display: block;
 }
 
+.navbar-link svg {
+    display: none;
+}
+
+
+
 @media (max-width: 650px) {
     .navbar-container {
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-wrap: nowrap;
+        justify-content: space-between;
         padding: 0.75rem 0;
         gap: 0.5rem;
     }
 
     .navbar-brand {
-        justify-content: center;
+        justify-content: flex-start;
+        flex-shrink: 1;
+        min-width: 0;
     }
 
     .navbar-links {
-        width: 100%;
+        width: auto;
+        flex-shrink: 0;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 0.25rem;
+    }
+
+    .navbar-link {
+        display: flex;
+        align-items: center;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 0.5rem 1rem;
+        padding: 0.35rem;
+    }
+
+    .navbar-link span {
+        display: none;
+    }
+
+    .navbar-link svg {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
+
+    .dropdown-toggle {
+        display: none;
+    }
+
+    .navbar-dropdown {
+        margin-right: 0.25rem;
     }
 }
