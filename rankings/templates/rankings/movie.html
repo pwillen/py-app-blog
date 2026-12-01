@@ -51,12 +51,12 @@
                                         <h3>{{ rating.category.name }}</h3>
                                         <p>{{ rating.category.description }}</p>
                                         <span>
-                                            Importance: {{ rating.category.importance }}/10
+                                            Importance: {{ rating.category.importance }}/5
                                         </span>
                                     </div>
 
                                     <div class="category-rating-score">
-                                        {{ rating.score|default:"—" }}<span>/10</span>
+                                        {{ rating.score|default:"—" }}<span>/5</span>
                                     </div>
                                 </div>
                             {% endfor %}

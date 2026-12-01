@@ -23,7 +23,7 @@ class EvaluationCategory(models.Model):
     importance = models.PositiveSmallIntegerField(
         validators=[
             MinValueValidator(1),
-            MaxValueValidator(10),
+            MaxValueValidator(5),
         ]
     )
 
@@ -104,7 +104,7 @@ class MovieEvaluation(models.Model):
         adjusted_total = 0
 
         for rating in ratings:
-            adjustment = ((10 - rating.category.importance) / 10) * (10 - rating.score)
+            adjustment = ((5 - rating.category.importance) / 5) * (5 - rating.score)
 
             adjusted_score = rating.score + adjustment
             adjusted_total += adjusted_score
@@ -132,7 +132,7 @@ class MovieCategoryRating(models.Model):
     score = models.PositiveSmallIntegerField(
         validators=[
             MinValueValidator(1),
-            MaxValueValidator(10),
+            MaxValueValidator(5),
         ],
         null=True,
         blank=True,
@@ -145,10 +145,10 @@ class MovieCategoryRating(models.Model):
                 name="unique_movie_category_rating",
             ),
             models.CheckConstraint(
-                condition=Q(score__gte=1) & Q(score__lte=10),
+                condition=Q(score__gte=1) & Q(score__lte=5),
                 name="movie_category_score_range",
             ),
         ]
 
     def __str__(self):
-        return f"{self.evaluation.movie} - {self.category}: {self.score}/10"
+        return f"{self.evaluation.movie} - {self.category}: {self.score}/5"
