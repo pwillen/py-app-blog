@@ -122,3 +122,15 @@
     color: var(--yellow-brand);
     font-size: 0.9rem;
 }
+
+@media (max-width: 800px) {
+    .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+}

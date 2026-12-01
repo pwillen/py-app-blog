@@ -26,3 +26,9 @@ p {
     width: min(var(--content-width), 92vw);
     margin: 0 auto;
 }
+
+@media (max-width: 650px) {
+    main {
+        padding: 1.5rem 0 2rem;
+    }
+}
