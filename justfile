@@ -19,6 +19,9 @@ dbshell:
 check:
     uv run python manage.py check
 
+check-deploy:
+    uv run python manage.py check --deploy
+
 # Docker
 up:
     docker-compose up -d

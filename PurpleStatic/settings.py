@@ -19,14 +19,12 @@ BASE_DIR = PROJECT_ROOT
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-51fcpk!qlsd0*llc-c!393x+4ikg_(3cd5duv0tli^z%36r5)g"
+SECRET_KEY = app_settings.django_secret_key.get_secret_value()
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = app_settings.debug
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = app_settings.allowed_hosts
 
 
 # Application definition
@@ -128,15 +126,19 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
+# MAILERS = {
+#     "default": {
+#         "BACKEND": "django.core.mail.backends.console.EmailBackend",
+#     },
+# }
+
+# PurpleStatic does not currently send emails. Disable for now
+MAILERS = {}
 
 # External API keys
 API_USER_AGENT = "PurpleStatic/0.1.0 (contact@purple-static.com)"
