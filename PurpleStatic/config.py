@@ -11,8 +11,16 @@ class AppSettings(
 ):
     django_secret_key: SecretStr
     debug: bool = True
+    secure_ssl_redirect: bool = False
+    session_cookie_secure: bool = False
+    csrf_cookie_secure: bool = False
+
+    secure_proxy_ssl_header: tuple[str, str] | None = None
+    secure_hsts_seconds: int = 0
+
     allowed_hosts: list[str] = Field(default_factory=lambda: ["localhost", "127.0.0.1"])
     tmdb_read_only_access_token: SecretStr
+
 
 app_settings = AppSettings()
 

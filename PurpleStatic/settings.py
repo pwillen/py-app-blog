@@ -143,3 +143,12 @@ MAILERS = {}
 # External API keys
 API_USER_AGENT = "PurpleStatic/0.1.0 (contact@purple-static.com)"
 TMDB_API_READ_ACCESS_TOKEN = app_settings.tmdb_read_only_access_token.get_secret_value()
+
+# Security
+SECURE_SSL_REDIRECT = app_settings.secure_ssl_redirect
+SESSION_COOKIE_SECURE = app_settings.session_cookie_secure
+CSRF_COOKIE_SECURE = app_settings.csrf_cookie_secure
+
+SECURE_PROXY_SSL_HEADER = app_settings.secure_proxy_ssl_header
+
+SECURE_HSTS_SECONDS = app_settings.secure_hsts_seconds
